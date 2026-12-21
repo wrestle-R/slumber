@@ -5,22 +5,22 @@
   "snapshot": "Fingerprint settings with responsive navigation, password-only SDDM and concurrent sudo authentication.",
   "sha256": {
     "source/.gitignore": "32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b",
-    "source/ChargeLimit.qml": "db6ee096405581e948932144f0634e94b5177f923c31075e111cbbfc0146f5fc",
+    "source/ChargeLimit.qml": "57eced910676996e9249a7e9e44f8451eec7d4a8d7ae8b455a553f14df13f89f",
     "source/ChargeLimitControl.qml": "cd8a97e14f63ec0eae8aaf3e7dc8daece88b539d384b4b882d07bbcb543ccfc2",
     "source/LidActionControl.qml": "eb5d2861f3f35b5a51267564885ab26043c3c7877090dc2ea7e1904783a8b018",
     "source/LockNotifications.qml": "6250530e6d9f5c4f8e50f6410b05769863987685b4158cad8e75d17d6e604acd",
     "source/NotificationPolicy.js": "cc0400803e13398cc79c1480536d6797b9a8e0c1b8371da8cc271359bf7ccc8c",
     "source/NotificationsConfig.qml": "44495378db7fc9ea0e979ee27ed0fa43c60ca286e9ba98e140a5fb51a1ed3602",
     "source/README.md": "cbf0a2fbe2bb8c5feb4b9d4c3aef791c71fedc2a2b463362201f6bd26fcfba5b",
-    "source/Slumber.qml": "03aee2a80bd4eb84697ccc1b5483b51a9336e6183ebf361c6d128abb02893ca2",
+    "source/Slumber.qml": "009f31aa8a99f17e4e047e31d770d1f8d13fb5f3681a2333b576986e6021b426",
     "source/VERIFICATION.md": "b7cfc4eedee71d07d3483a1e70884bb1497cecc0c2418cb6c66b0016fa6a6531",
-    "source/asset-versions.json": "7ccf0996ca8b4dbbac4c75cb7cef0ccd1c49387f377757b536fd17ac390988c8",
+    "source/asset-versions.json": "b9dae0cd2ab83bbdae1c1d2bb79605a592cd9b5ca68dc058d5e8ad88b39d08d1",
     "source/assets.json": "ef80ad712dbbfd34615ec0678c70b6dcc5e655f2fa8fe39e85c52d44b95ae09e",
     "source/battery_status.py": "90b9044815c44dcab90876fff23792ced63884f520fac65d792bcab6fed37584",
     "source/charge_limit.py": "5ab9ab6ed382eaf1b742753ded4343e506b2c9f5782d0f17b2487f5e763dd6a6",
-    "source/customizations.py": "1a2c439ee384c221f25b8a7a3227a6a87da7c91709c16d7698e58a18cabad7f3",
+    "source/customizations.py": "1a7d6bc01ccf8ad725efc9ac114d05eb89c0e5277ef4e96ef8b76e7d5d3ce7c2",
     "source/install-system.py": "f2e04b0433b6c112b0df486a8c8883125be07199cbf56a61cb81c342d83cb73f",
-    "source/integration.json": "5f56d548184e4509e91099065638ac8a26c6cefd38b01a70432a31e96f3f2cac",
+    "source/integration.json": "ea6a35ab9d7eea92e44fbc6fa0c2d793c3dcd622fe2eb011d7d6f3bdc816b9bc",
     "source/rdp-charge-limit.service": "38a057ff2e93410306ded92e82fceb3531e5b2d39f7710f04c2ae98560b5e8d3",
     "source/sddm-test.qml.fixture": "d869503d503283e5f853ff8da02f2a32bbe5073f3fc9ea9a789d02e3fd9ce958",
     "source/sddm/Main.qml": "bfa263b4e8875b2b60a4a13122ef854c55bf6eca5ff8311e2abd025e8dbd3da9",
@@ -47,6 +47,9 @@
   "localChanges": [
     "source/ChargeLimit.qml",
     "source/asset-versions.json",
-    "source/sddm/Main.qml"
+    "source/sddm/Main.qml",
+    "source/integration.json",
+    "source/Slumber.qml",
+    "source/customizations.py"
   ]
 }
