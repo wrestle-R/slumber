@@ -1,20 +1,26 @@
 #!/usr/bin/env python3
 """Bounded, local-only helpers. Never stores passwords or notification text."""
-import argparse
-import glob
 import json
 import os
-from pathlib import Path
+import sys
 import signal
-import subprocess
 import time
 
 
-def lid_closed():
-    paths = glob.glob('/proc/acpi/button/lid/*/state')
+def lid_paths():
+    directory = '/proc/acpi/button/lid'
+    paths = [os.path.join(directory, name, 'state') for name in os.listdir(directory)]
     if not paths:
         raise RuntimeError('No readable laptop lid sensor')
-    return any('closed' in Path(p).read_text().lower() for p in paths)
+    return paths
+
+
+def lid_closed(paths=None):
+    for path in paths or lid_paths():
+        with open(path) as sensor:
+            if 'closed' in sensor.read().lower():
+                return True
+    return False
 
 
 def watch_lid():
@@ -30,8 +36,13 @@ def watch_lid():
     signal.signal(signal.SIGTERM, lambda *_: exit(0))
     previous = None
     try:
+        paths = lid_paths()
+        refresh = time.monotonic() + 30
         while True:
-            closed = lid_closed()
+            if time.monotonic() >= refresh:
+                paths = lid_paths()
+                refresh = time.monotonic() + 30
+            closed = lid_closed(paths)
             if closed != previous:
                 print(json.dumps({'ready': True, 'closed': closed}), flush=True)
                 previous = closed
@@ -41,6 +52,7 @@ def watch_lid():
 
 
 def run(args):
+    import subprocess
     return subprocess.run(args, check=True, capture_output=True, text=True, timeout=5).stdout
 
 
@@ -57,6 +69,11 @@ def display(action):
 
 
 def main():
+    if sys.argv[1:] == ['watch-lid']:
+        return watch_lid()
+    import argparse
+    import subprocess
+    from pathlib import Path
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['watch-lid', 'enable', 'disable', 'idle-suspend', 'battery-status'])
     args = parser.parse_args()
